@@ -247,22 +247,28 @@ class YurtaService : Service(), SensorEventListener {
         }
         if (text != lastText) {
             lastText = text
-            nm.notify(NOTIF_ID, buildNotification(text))
+            nm.notify(NOTIF_ID, buildNotification(text, sh == ShizukuStatus.NOT_RUNNING))
         }
     }
 
-    private fun buildNotification(text: String): Notification {
+    private fun buildNotification(text: String, shizukuDown: Boolean = false): Notification {
         val pi = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        return Notification.Builder(this, CHANNEL)
+        val b = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher)
             .setContentTitle("Yurta")
             .setContentText(text)
             .setContentIntent(pi)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .build()
+        if (shizukuDown) {
+            packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")?.let { li ->
+                val sp = PendingIntent.getActivity(this, 1, li, PendingIntent.FLAG_IMMUTABLE)
+                b.addAction(Notification.Action.Builder(null, "Открыть Shizuku", sp).build())
+            }
+        }
+        return b.build()
     }
 
     companion object {

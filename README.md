@@ -60,7 +60,7 @@ The app has no `INTERNET` permission, so it cannot send anything anywhere.
 
 ### After a reboot
 
-Shizuku does not survive a reboot (without root). After every restart start Shizuku again (step 3). Until then Yurta shows "Shizuku не запущен" in its notification and does nothing else. Yurta itself is registered to start on boot, but that is not verified, see below. If it is not running, just open the app once.
+Shizuku does not survive a reboot (without root). After every restart start Shizuku again (step 3). Until then Yurta shows "Shizuku не запущен" in its notification, with a button that opens Shizuku, and does nothing else. Shizuku itself can start on boot over wireless debugging (an option inside the Shizuku app, needs Wi-Fi); that is Shizuku's feature, not Yurta's. Yurta itself is registered to start on boot, but that is not verified, see below. If it is not running, just open the app once.
 
 ## Settings
 
